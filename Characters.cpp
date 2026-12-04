@@ -18,6 +18,9 @@ int Character::getHealth() {
     return health;
 }
 
+void Character::changeHealth(int boost) {
+    health += boost;
+}
 
 int Character::getDefense() {
     return defense;

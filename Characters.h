@@ -11,6 +11,7 @@ class Character {
     virtual void takeDamage(int damage);
     int getDefense();
     int getHealth();
+    void changeHealth(int boost);
     
     protected:
     int health;
