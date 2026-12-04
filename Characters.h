@@ -25,6 +25,7 @@ class Enemy : public Character {
     int Attacks();
     void takeDamage(int damage);
     void Bite(Player* player);
+    
     std::string enemies[1] = {"wolf"};
     
 };
@@ -38,6 +39,9 @@ class Player : public Character {
     void Shield();
     void Rage();
     void Reckless(Enemy* enemy);
+    void changeHealth(int boost);
+    void changeAttack(int boost);
+    void changeDefense(int boost);
     //int options();
 };
 
