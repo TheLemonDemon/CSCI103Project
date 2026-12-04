@@ -67,6 +67,18 @@ void Player::Reckless(Enemy* enemy) {
     }
 }
 
+void Player::changeAttack(int boost) {
+    attack += boost;
+}
+
+void Player::changeDefense(int boost) {
+    defense += boost;
+}
+
+void Player::changeHealth(int boost) {
+    health += boost;
+}
+
 void Player::takeDamage(int damage) {
     Character::takeDamage(damage);
     cout << "You are now at " << health << " hp" << endl;
