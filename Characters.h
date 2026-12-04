@@ -25,7 +25,7 @@ class Enemy : public Character {
     Enemy();
     int Attacks();
     void takeDamage(int damage);
-    void Bite(Player* player);
+    void Bite(Character* player);
     
     std::string enemies[1] = {"wolf"};
     
