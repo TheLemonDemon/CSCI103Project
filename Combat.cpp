@@ -10,7 +10,7 @@ Combat::Combat(Player* player, Enemy* enemy) {
 };
 
 Combat::~Combat() {
-    delete player;
+    // delete player;
     delete enemy;
 };
 
