@@ -137,7 +137,7 @@ int main(int argc, char* argv[]) {
     cout << "2. Go around it - my horse and I will have to travel more, but it might be safer." << endl;
     cin >> result;
     if (result == 1) {
-        cout << "You step into the clearing and are quickly surrounded by a group of bandits!" << endl;
+        cout << "You step into the clearing and are quickly surrounded by a group of hyenas!" << endl;
         // implement combat
     }
     if (result == 2) {
