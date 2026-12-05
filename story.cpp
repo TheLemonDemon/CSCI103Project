@@ -2,6 +2,7 @@
 #include "Characters.h"
 #include "Characters.cpp"
 #include "Combat.h"
+#include "Combat.cpp"
 
 using namespace std;
 
@@ -139,6 +140,17 @@ int main(int argc, char* argv[]) {
     if (result == 1) {
         cout << "You step into the clearing and are quickly surrounded by a group of hyenas!" << endl;
         // implement combat
+        Enemy* hyena = new Enemy();
+        Combat fight(&player, hyena);
+        while (player.getHealth() > 0) {
+            fight.PlayerTurn();
+            //cout << enemy->getHealth() << endl;
+            if (hyena->getHealth() <= 0) {
+                break;
+            }
+            fight.EnemyTurn();
+        }
+        cout << "Combat Over" << endl;
     }
     if (result == 2) {
         cout << "You chose to go around the clearing. You make less progress, but are comforted knowing that you might've avoided something dangerous." << endl;
@@ -244,8 +256,17 @@ int main(int argc, char* argv[]) {
 
     if (result == 1) {
         cout << "You draw your sword and confront the wolf." << endl;
-        cout << "You defeat it, but its claws leave several wounds across your arm." << endl;
-        player.changeHealth(-20);
+        Enemy* hyena = new Enemy();
+        Combat fight(&player, hyena);
+        while (player.getHealth() > 0) {
+            fight.PlayerTurn();
+        //cout << enemy->getHealth() << endl;
+            if (hyena->getHealth() <= 0) {
+                break;
+            }
+            fight.EnemyTurn();
+        }
+        
     }
     else if (result == 2) {
         cout << "You throw some of your food toward the wolf." << endl;

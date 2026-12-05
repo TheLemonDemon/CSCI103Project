@@ -35,7 +35,7 @@ void Combat::PlayerTurn() {
 
 void Combat::EnemyTurn() {
     if (enemy->Attacks() == 1) {
-        player->takeDamage(enemy->dealDamage(50, player->getDefense()));
+        player->takeDamage(enemy->dealDamage(15, player->getDefense()));
     }
     if (player->getHealth() <= 0) {
         cout << "Enemy win" << endl;

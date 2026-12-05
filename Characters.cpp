@@ -6,7 +6,6 @@ using namespace std;
 
 int Character::dealDamage(int attackStr, int opDefense) {
     double randPower = (rand() % 16) / ((double)100) + .85;
-    cout << randPower << endl;
     return attack / static_cast<double>(opDefense) * attackStr * randPower;
 }
 
@@ -63,7 +62,9 @@ void Player::Reckless(Enemy* enemy) {
     }
     else {
         damage = dealDamage(40, enemy->getDefense());
+        
         cout << "You charge forward and hit, dealing " << damage << " damage" << endl;
+        enemy->takeDamage(damage);
     }
 }
 
