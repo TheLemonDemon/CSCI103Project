@@ -126,5 +126,189 @@ int main(int argc, char* argv[]) {
         cin >> input;
     }
     
+
+
+
+
+    
+
+    //day 3 and 4 start here
+    cout << endl;
+    cout << "Day 3" << endl;
+    cout << "You awaken and continue toward the Green Chapel." << endl;
+    cout << "After several hours, you hear movement behind the trees." << endl;
+    cout << "A large wolf steps onto the path and blocks your way." << endl;
+    cout << "What will you do?" << endl;
+    cout << "1. Draw your sword and fight the wolf." << endl;
+    cout << "2. Give the wolf some of your remaining food." << endl;
+    cout << "3. Attempt to escape on your horse." << endl;
+    cout << "Type 1, 2, or 3 to decide." << endl;
+    cin >> result;
+
+    while (result < 1 || result > 3) {
+        cout << "Invalid choice. Type 1, 2, or 3." << endl;
+        cin >> result;
+    }
+
+    if (result == 1) {
+        cout << "You draw your sword and confront the wolf." << endl;
+        cout << "You defeat it, but its claws leave several wounds across your arm." << endl;
+        player.changeHealth(-20);
+    }
+    else if (result == 2) {
+        cout << "You throw some of your food toward the wolf." << endl;
+        cout << "The wolf takes the food and disappears into the forest." << endl;
+        cout << "You avoid the fight, but you now have fewer supplies." << endl;
+        player.changeHealth(-10);
+        horse.changeHealth(-5);
+    }
+    else {
+        cout << "You climb onto your horse and flee." << endl;
+        cout << "Your horse outruns the wolf, but the escape leaves it exhausted." << endl;
+        horse.changeHealth(-25);
+    }
+
+    if (checkHealth(player, horse)) {
+        return 0;
+    }
+
+    cout << "Your health: " << player.getHealth() << endl;
+    cout << "Your horse's health: " << horse.getHealth() << endl;
+
+    cout << endl;
+    cout << "Night begins to fall." << endl;
+    cout << "You discover an abandoned shelter beside the path." << endl;
+    cout << "1. Sleep inside the shelter." << endl;
+    cout << "2. Continue traveling through the night." << endl;
+    cout << "Type 1 or 2 to decide." << endl;
+    cin >> result;
+
+    while (result < 1 || result > 2) {
+        cout << "Invalid choice. Type 1 or 2." << endl;
+        cin >> result;
+    }
+
+    if (result == 1) {
+        cout << "The shelter protects you from the cold night." << endl;
+        cout << "You and your horse recover some of your strength." << endl;
+        player.changeHealth(10);
+        horse.changeHealth(10);
+    }
+    else {
+        cout << "You continue traveling through the darkness." << endl;
+        cout << "The difficult journey leaves you and your horse exhausted." << endl;
+        player.changeHealth(-15);
+        horse.changeHealth(-15);
+    }
+
+    if (checkHealth(player, horse)) {
+        return 0;
+    }
+
+    cout << endl;
+    cout << "Day 3 is over." << endl;
+    cout << "Type y to continue." << endl;
+    cin >> input;
+
+    while (input != 'y') {
+        cout << "Didn't understand input. Press y to continue." << endl;
+        cin >> input;
+    }
+
+    // -------------------- DAY 4 --------------------
+    cout << endl;
+    cout << "Day 4" << endl;
+    cout << "A violent snowstorm begins as you approach the mountains." << endl;
+    cout << "Through the falling snow, you notice a cave and a distant light." << endl;
+    cout << "What will you do?" << endl;
+    cout << "1. Take shelter inside the cave." << endl;
+    cout << "2. Travel toward the distant light." << endl;
+    cout << "3. Remain where you are and wait for the storm to pass." << endl;
+    cout << "Type 1, 2, or 3 to decide." << endl;
+    cin >> result;
+
+    while (result < 1 || result > 3) {
+        cout << "Invalid choice. Type 1, 2, or 3." << endl;
+        cin >> result;
+    }
+
+    if (result == 1) {
+        cout << "The cave protects you from the storm." << endl;
+        cout << "Its freezing interior provides little comfort, but you survive the night." << endl;
+        player.changeHealth(-5);
+        horse.changeHealth(-5);
+    }
+    else if (result == 2) {
+        cout << "You struggle through the storm toward the distant light." << endl;
+        cout << "As you approach, you realize that it comes from the windows of a castle." << endl;
+        player.changeHealth(-10);
+        horse.changeHealth(-10);
+    }
+    else {
+        cout << "The storm becomes more severe while you remain exposed." << endl;
+        cout << "You and your horse suffer in the freezing wind." << endl;
+        player.changeHealth(-25);
+        horse.changeHealth(-25);
+    }
+
+    if (checkHealth(player, horse)) {
+        return 0;
+    }
+
+    cout << "Your health: " << player.getHealth() << endl;
+    cout << "Your horse's health: " << horse.getHealth() << endl;
+
+    cout << endl;
+    cout << "The storm eventually clears." << endl;
+    cout << "In the distance, you see a splendid castle surrounded by stone walls." << endl;
+    cout << "You approach the entrance and knock on the castle's gate." << endl;
+    cout << endl;
+    cout << "The lord of the castle welcomes you inside." << endl;
+    cout << "He tells you that the Green Chapel is less than two miles away." << endl;
+    cout << "He invites you to remain at the castle until the appointed day." << endl;
+
+    cout << endl;
+    cout << "The lord proposes an agreement." << endl;
+    cout << "He will give you everything he receives while hunting." << endl;
+    cout << "In exchange, you must give him everything you receive inside the castle." << endl;
+    cout << "1. Accept the agreement." << endl;
+    cout << "2. Refuse the agreement." << endl;
+    cout << "Type 1 or 2 to decide." << endl;
+    cin >> result;
+
+    while (result < 1 || result > 2) {
+        cout << "Invalid choice. Type 1 or 2." << endl;
+        cin >> result;
+    }
+
+    bool acceptedAgreement = false;
+
+    if (result == 1) {
+        acceptedAgreement = true;
+        cout << "You accept the lord's agreement." << endl;
+        cout << "The lord smiles and prepares to leave for his first hunt." << endl;
+    }
+    else {
+        cout << "You refuse the lord's agreement." << endl;
+        cout << "He still permits you to stay, but he appears disappointed." << endl;
+    }
+
+    cout << endl;
+    cout << "Day 4 is over." << endl;
+    cout << "You have survived the wilderness and reached the castle." << endl;
+    cout << "The three castle days will now begin." << endl;
+    cout << "Type y to continue." << endl;
+    cin >> input;
+
+    while (input != 'y') {
+        cout << "Didn't understand input. Press y to continue." << endl;
+        cin >> input;
+    }
+
+    // The first castle day should begin here.
+    // Keep acceptedAgreement because later choices can check whether
+    // Gawain honors or breaks his agreement with the lord.
+
+
     return 0;
 }
