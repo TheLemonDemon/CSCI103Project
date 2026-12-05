@@ -35,6 +35,7 @@ int main(int argc, char* argv[]) {
 
     int result;
     // choice 1
+    cout << "Day 1" << endl;
     cout << "You reach a stream. Do you stop to rest and let your horse drink from the stream?" << endl;
     cout << "1. My horse and I are both tired. I will stop to rest and let my horse drink from the stream." << endl;
     cout << "2. I do not know how sanitary this stream is. I will stop to rest but will not let my horse drink from it." << endl;
@@ -119,6 +120,8 @@ int main(int argc, char* argv[]) {
 
     cout << endl;
     cout << "Day 1 is over." << endl;
+    cout << "Your health: " << player.getHealth() << endl;
+    cout << "Your horse's health: " << horse.getHealth() << endl;
     cout << "Type y to continue" << endl;
     cin >> input;
     while (input != 'y') {
@@ -128,6 +131,7 @@ int main(int argc, char* argv[]) {
     
     // Day 2
     // choice 1
+    cout << "Day 2" << endl;
     cout << "You find an open clearing. You see no danger, but your horse acts uneasy." << endl;
     cout << "1. Pass through it. Going around will tire me and my horse unnecessarily." << endl;
     cout << "2. Go around it - my horse and I will have to travel more, but it might be safer." << endl;
@@ -210,6 +214,8 @@ int main(int argc, char* argv[]) {
 
     cout << endl;
     cout << "Day 2 is over." << endl;
+    cout << "Your health: " << player.getHealth() << endl;
+    cout << "Your horse's health: " << horse.getHealth() << endl;
     cout << "Type y to continue" << endl;
     cin >> input;
     while (input != 'y') {
@@ -293,6 +299,8 @@ int main(int argc, char* argv[]) {
 
     cout << endl;
     cout << "Day 3 is over." << endl;
+    cout << "Your health: " << player.getHealth() << endl;
+    cout << "Your horse's health: " << horse.getHealth() << endl;
     cout << "Type y to continue." << endl;
     cin >> input;
 
