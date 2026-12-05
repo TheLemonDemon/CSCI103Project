@@ -126,10 +126,96 @@ int main(int argc, char* argv[]) {
         cin >> input;
     }
     
+    // Day 2
+    // choice 1
+    cout << "You find an open clearing. You see no danger, but your horse acts uneasy." << endl;
+    cout << "1. Pass through it. Going around will tire me and my horse unnecessarily." << endl;
+    cout << "2. Go around it - my horse and I will have to travel more, but it might be safer." << endl;
+    cin >> result;
+    if (result == 1) {
+        cout << "You step into the clearing and are quickly surrounded by a group of bandits!" << endl;
+        // implement combat
+    }
+    if (result == 2) {
+        cout << "You chose to go around the clearing. You make less progress, but are comforted knowing that you might've avoided something dangerous." << endl;
+        horse.changeHealth(-10);
+        player.changeHealth(-10);
+    }
+    if (checkHealth(player, horse)) {
+        return 0;
+    }
+    cout << "Type y to continue" << endl;
+    cin >> input;
+    while (input != 'y') {
+        cout << "Didn't understand input. Press y to begin." << endl;
+        cin >> input;
+    }
 
+    // choice 2
+    cout << "You see a deer in the distance. Do you try to kill it and eat it?" << endl;
+    cout << "1. Yes." << endl;
+    cout << "2. No." << endl;
+    cin >> result;
+    if (result == 1) {
+        int success = rand() % 10;
+        if (success > 5) {
+            cout << "You succeed in killing it!" << endl;
+            horse.changeHealth(15);
+            player.changeHealth(15);
+        }
+        else {
+            cout << "You try to kill the deer but miss. It gets startled and runs away." << endl;
+            player.changeHealth(-10);
+        }
+    }
+    if (result == 2) {
+        cout << "You chose to look elsewhere for food." << endl;
+        player.changeHealth(-15);
+        horse.changeHealth(-15);
+    }
+    if (checkHealth(player, horse)) {
+        return 0;
+    }
+    cout << "Type y to continue" << endl;
+    cin >> input;
+    while (input != 'y') {
+        cout << "Didn't understand input. Press y to continue." << endl;
+        cin >> input;
+    }
 
+    // choice 3
+    cout << "Nighttime has fallen. Where do you choose to sleep?" << endl;
+    cout << "1. Inside a cave." << endl;
+    cout << "2. Outside." << endl;
+    cout << "3. Don't stop to sleep - keep travelling." << endl;
+    cin >> result;
+    if (result == 1) {
+        cout << "You take shelter in the cave and drift off to sleep. As you are sleeping, an earthquake causes the cave to collapse and kills you and your horse." << endl;
+        cout << "Game over. Result: You lost." << endl;
+        return 0;
+    }
+    if (result == 2) {
+        cout << "You try to go to sleep, but the cold bites at your skin and your horse is restless. Morning comes and you feel unrested." << endl;
+        player.changeHealth(-15);
+        horse.changeHealth(-15);
+    }
+    if (result == 3) {
+        cout << "You keep travelling, but the harsh night quickly exhausts you and your horse. You do not make it very far before you get attacked by a group of coyotes - in your weakened state, you cannot hold them off and die." << endl;
+        cout << "Game over. Result: You lost." << endl;
+        return 0;
+    }
+    if (checkHealth(player, horse)) {
+        return 0;
+    }
 
-
+    cout << endl;
+    cout << "Day 2 is over." << endl;
+    cout << "Type y to continue" << endl;
+    cin >> input;
+    while (input != 'y') {
+        cout << "Didn't understand input. Press y to continue." << endl;
+        cin >> input;
+    }
     
 
     //day 3 and 4 start here
